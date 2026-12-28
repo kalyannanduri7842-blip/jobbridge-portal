@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: jobbridge-portal
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: local
+      - key: JOBBRIDGE_SEED_DEMO
+        value: "true"
+      - key: JOBBRIDGE_ADMIN_EMAIL
+        value: admin@gmail.com
+      - key: JOBBRIDGE_ADMIN_PASSWORD
+        value: Admin@123
+      - key: JOBBRIDGE_SEEKER_EMAIL
+        value: jobseeker@gmail.com
+      - key: JOBBRIDGE_SEEKER_PASSWORD
+        value: Jobseeker@123
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: "*"
