@@ -1,0 +1,15 @@
+name: Keep JobBridge Live
+
+on:
+  schedule:
+    # Ping every 7 minutes from 01:00 to 22:59 UTC (22h/day = ~682 hrs/month within Render's 750 free hrs)
+    - cron: '*/7 1-22 * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep JobBridge awake and verify HTTP 200
+        run: |
+          curl --fail --silent --show-error --max-time 90 --retry 2 --retry-delay 10 https://jobbridge-portal.onrender.com/api/health

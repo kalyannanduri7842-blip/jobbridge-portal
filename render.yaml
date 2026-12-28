@@ -7,6 +7,12 @@ services:
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: local
+      - key: SPRING_JMX_ENABLED
+        value: "false"
+      - key: SPRINGDOC_API_DOCS_ENABLED
+        value: "false"
+      - key: SPRINGDOC_SWAGGER_UI_ENABLED
+        value: "false"
       - key: JOBBRIDGE_SEED_DEMO
         value: "true"
       - key: JOBBRIDGE_ADMIN_EMAIL
